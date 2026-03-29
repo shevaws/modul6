@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramadan Mubarak</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0d1b12;
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      background-color: #1a2e1c;
+      padding: 40px 20px;
+      border-bottom: 2px solid #c9a84c;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: #c9a84c;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #aaa;
+      font-size: 1rem;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 30px 20px;
+    }
+
+    .kartu-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .kartu {
+      background-color: #1a2e1c;
+      border: 1px solid #c9a84c;
+      border-radius: 10px;
+      padding: 20px;
+      width: 200px;
+    }
+
+    .kartu .ikon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .kartu h3 {
+      color: #c9a84c;
+      margin-bottom: 6px;
+    }
+
+    .kartu p {
+      font-size: 0.85rem;
+      color: #bbb;
+    }
+
+    .section-thr {
+      margin: 40px 0;
+    }
+
+    .section-thr p {
+      color: #aaa;
+      margin-bottom: 16px;
+    }
+
+    #btn-thr {
+      background-color: #c9a84c;
+      color: #0d1b12;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #btn-thr:hover {
+      background-color: #f0d080;
+    }
+
+    footer {
+      background-color: #1a2e1c;
+      padding: 20px;
+      color: #666;
+      font-size: 0.8rem;
+      border-top: 1px solid #333;
+    }
+
+    #modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    #modal-overlay.aktif {
+      display: flex;
+    }
+
+    #modal-box {
+      background-color: #1a2e1c;
+      border: 2px solid #c9a84c;
+      border-radius: 12px;
+      padding: 40px 30px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    #modal-box .ikon-besar {
+      font-size: 4rem;
+      margin-bottom: 16px;
+    }
+
+    #modal-box h2 {
+      color: #c9a84c;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    #modal-box p {
+      color: #bbb;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    #jumlah-thr {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #f0d080;
+      margin: 14px 0 20px 0;
+    }
+
+    #btn-tutup {
+      background-color: #c9a84c;
+      color: #0d1b12;
+      border: none;
+      padding: 12px 28px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #btn-tutup:hover {
+      background-color: #f0d080;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌙 Ramadan Mubarak 1447 H</h1>
+    <p>Selamat menjalankan ibadah puasa Ramadan</p>
+  </header>
+
+  <main>
+    <div class="kartu-container">
+      <div class="kartu">
+        <div class="ikon">🕌</div>
+        <h3>Sholat Tarawih</h3>
+        <p>Jangan lupa sholat tarawih setiap malam.</p>
+      </div>
+      <div class="kartu">
+        <div class="ikon">📖</div>
+        <h3>Tadarus</h3>
+        <p>Sempatkan membaca Al-Qur'an setiap hari.</p>
+      </div>
+      <div class="kartu">
+        <div class="ikon">🤲</div>
+        <h3>Bersedekah</h3>
+        <p>Pahala sedekah berlipat ganda di bulan ini.</p>
+      </div>
+    </div>
+
+    <div class="section-thr">
+      <p>Ada hadiah spesial untukmu! Klik tombol di bawah 👇</p>
+      <button id="btn-thr">🧧 Klik untuk Dapat THR!</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>Dibuat untuk tugas mata kuliah oleh Raka Andriy Shevchenko &mdash; Ramadan 2026</p>
+  </footer>
+
+  <div id="modal-overlay">
+    <div id="modal-box">
+      <div class="ikon-besar">🎉</div>
+      <h2>Selamat!</h2>
+      <p>Anda mendapatkan THR sebesar:</p>
+      <div id="jumlah-thr">Rp 0</div>
+      <p>
+        Semoga bermanfaat dan selamat menyambut Hari Raya Idul Fitri.
+        <br>
+        Taqabalallahu Minna Wa Minkum 🌙
+      </p>
+      <br>
+      <button id="btn-tutup">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    // Daftar nominal THR yang mungkin muncul
+    var daftarTHR = [
+      "Rp 50.000",
+      "Rp 100.000",
+      "Rp 250.000",
+      "Rp 500.000",
+      "Rp 1.000.000",
+      "Rp 2.000.000",
+      "Rp 5.000.000"
+    ];
+
+    // Ketika tombol THR diklik
+    $("#btn-thr").click(function() {
+      // Pilih angka random dari daftar
+      var index = Math.floor(Math.random() * daftarTHR.length);
+      var nominal = daftarTHR[index];
+
+      // Tampilkan nominal ke dalam modal
+      $("#jumlah-thr").text(nominal);
+
+      // Tampilkan modal
+      $("#modal-overlay").addClass("aktif");
+    });
+
+    // Ketika tombol Tutup diklik
+    $("#btn-tutup").click(function() {
+      $("#modal-overlay").removeClass("aktif");
+    });
+
+    // Klik di luar modal box juga menutup modal
+    $("#modal-overlay").click(function(e) {
+      if ($(e.target).is("#modal-overlay")) {
+        $("#modal-overlay").removeClass("aktif");
+      }
+    });
+  </script>
+
+</body>
+</html>
